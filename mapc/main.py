@@ -22,9 +22,13 @@ def main() -> None:
     if args.transport == "stdio":
         server.run(transport="stdio")
     else:
-        server.settings.host = args.host
-        server.settings.port = args.port
-        server.run(transport="streamable-http")
+        # MCP SDK 2.x takes HTTP bind settings as transport-specific kwargs.
+        server.run(
+            transport="streamable-http",
+            host=args.host,
+            port=args.port,
+            streamable_http_path="/mcp",
+        )
 
 
 if __name__ == "__main__":
