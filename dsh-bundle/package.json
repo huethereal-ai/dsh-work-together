@@ -1,0 +1,13 @@
+{
+  "name": "@huethereal-ai/mapc-dsh",
+  "version": "0.1.0",
+  "description": "Connects the Multi-Agent Project Coordinator MCP server to DeepSeek Harness.",
+  "private": false,
+  "type": "module",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["package.json", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
