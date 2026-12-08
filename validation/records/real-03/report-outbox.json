@@ -1,0 +1,23 @@
+{
+  "task_id": "task-81c4fb8af44e4f8f",
+  "report_idempotency_key": "b64978e5-a018-45a9-b5b2-a18f8319bb36",
+  "report": {
+    "generated_at_utc": "2026-12-07T04:12:41Z",
+    "files": [
+      {
+        "file": "README.md",
+        "actual_sha256": "f8d795ab3ba8ce40d1a94323dedc39c2f59bc78511807c8ef0c07e5e3b543274",
+        "expected_sha256": "f8d795ab3ba8ce40d1a94323dedc39c2f59bc78511807c8ef0c07e5e3b543274",
+        "match": true
+      },
+      {
+        "file": "requirements.txt",
+        "actual_sha256": "fabc4609a3bfefc6646bb9f61528d733fa696726dad5da20cfd7538ead13243f",
+        "expected_sha256": "fabc4609a3bfefc6646bb9f61528d733fa696726dad5da20cfd7538ead13243f",
+        "match": true
+      }
+    ],
+    "differences": [],
+    "conclusion": "Both workspace fingerprints match knowledge v1."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@local/phase1-active-fault-probe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-shot local stdio fault-path probe for the active Harness.",
+  "files": ["cordis.patch.yml"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

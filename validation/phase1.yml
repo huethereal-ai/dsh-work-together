@@ -1,0 +1,20 @@
+- insert:
+    - id: phase1-stdio
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: phase1stdio
+        transport: stdio
+        command: !!js process.env.PHASE1_PYTHON
+        args: [!!js process.env.PHASE1_PROBE]
+        failOnStartupError: true
+    - id: phase1-http
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: phase1http
+        transport: streamable-http
+        url: !!js process.env.PHASE1_URL
+        headers:
+          Authorization: !!js '`Bearer ${process.env.PHASE1_TOKEN}`'
+        failOnStartupError: true
+    - id: phase1-check
+      name: ./check.mjs

@@ -1,0 +1,969 @@
+{
+  "version": "1.0",
+  "roles": {
+    "AGENT": [
+      {
+        "name": "get_device_status",
+        "description": "Read local identity and last heartbeat.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Device"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "device.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "list_local_projects",
+        "description": "List registered local workspaces.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "limit": {
+              "$ref": "domain.schema.json#/$defs/Limit"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/ProjectPage"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "project.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "scan_project",
+        "description": "Scan the registered workspace into a local preview.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Knowledge"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "project.scan",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "get_project_summary",
+        "description": "Read the cached project and current knowledge version.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Project"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "project.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "sync_project_knowledge",
+        "description": "Upload the approved scan preview.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "knowledge": {
+              "$ref": "domain.schema.json#/$defs/Knowledge"
+            },
+            "expected_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "knowledge",
+            "expected_version",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Receipt"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "knowledge.propose",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "submit_development_request",
+        "description": "Submit a user request bound to this workspace.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "$ref": "domain.schema.json#/$defs/Request"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "request",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Task"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "task.create",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "get_task_status",
+        "description": "Read this device's task and pending questions.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Task"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "task.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "get_development_brief",
+        "description": "Fetch the versioned task brief for local acceptance.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Brief"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "task.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "submit_execution_report",
+        "description": "Queue a report and return its synchronization status.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "$ref": "domain.schema.json#/$defs/Report"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "fencing_token": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "report",
+            "expected_revision",
+            "fencing_token",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Receipt"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "report.submit",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "request_task_review",
+        "description": "Request review of a committed report.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "report_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "task_id",
+            "report_id",
+            "expected_revision",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Task"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "review.request",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "sync_knowledge_update",
+        "description": "Refresh the local cache from authoritative project knowledge.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "known_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "project_id",
+            "known_version"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Receipt"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "knowledge.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      }
+    ],
+    "CLOUD": [
+      {
+        "name": "list_devices",
+        "description": "Page through visible devices.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "limit": {
+              "$ref": "domain.schema.json#/$defs/Limit"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/DevicePage"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "device.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "get_device_details",
+        "description": "Read an authorized device record.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "device_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "device_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Device"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "device.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "list_projects",
+        "description": "Page through authorized projects.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "limit": {
+              "$ref": "domain.schema.json#/$defs/Limit"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/ProjectPage"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "project.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "get_project_knowledge",
+        "description": "Read a project knowledge version, latest by default.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Knowledge"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "knowledge.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "compare_project_versions",
+        "description": "Compare two knowledge versions of the same project.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "from_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "to_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "project_id",
+            "from_version",
+            "to_version"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Delta"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "knowledge.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "analyze_development_request",
+        "description": "Analyze the request or resume after clarification.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "task_id",
+            "expected_revision",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Task"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "task.plan",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "generate_development_brief",
+        "description": "Create a reviewed-scope draft for dispatch.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "task_id",
+            "expected_revision",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Brief"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "task.plan",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "dispatch_task",
+        "description": "Make the brief available for the assigned device to pull.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "device_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "brief_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "task_id",
+            "device_id",
+            "brief_version",
+            "expected_revision",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Task"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "task.dispatch",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "get_task_status",
+        "description": "Read authorized task state and revision.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Task"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "task.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "review_execution_report",
+        "description": "Record evidence-based review and return its decision.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "report_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "report_id",
+            "task_id",
+            "expected_revision",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Review"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "review.decide",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "update_project_knowledge",
+        "description": "Commit approved evidence with a version precondition.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "report_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "review_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "expected_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "idempotency_key": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "project_id",
+            "report_id",
+            "review_id",
+            "expected_version",
+            "expected_revision",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/Receipt"
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true
+        },
+        "scope": "knowledge.commit",
+        "errorCodes": [
+          "FORBIDDEN",
+          "IDEMPOTENCY_CONFLICT",
+          "INVALID_CREDENTIALS",
+          "INVALID_JSON",
+          "INVALID_TRANSITION",
+          "LEASE_LOST",
+          "NOT_FOUND",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "STALE_BASELINE",
+          "STALE_REVISION",
+          "VALIDATION_ERROR"
+        ]
+      },
+      {
+        "name": "get_audit_history",
+        "description": "Page through scoped audit metadata.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "device_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "task_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "cursor": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "limit": {
+              "$ref": "domain.schema.json#/$defs/Limit"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "$ref": "domain.schema.json#/$defs/AuditPage"
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true
+        },
+        "scope": "audit.read",
+        "errorCodes": [
+          "FORBIDDEN",
+          "INVALID_CREDENTIALS",
+          "NOT_FOUND",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ]
+      }
+    ]
+  }
+}

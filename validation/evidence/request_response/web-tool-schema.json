@@ -1,0 +1,15 @@
+{
+  "test_id": "A02b",
+  "observed_at_minute": "2026-12-07T09:40+08:00",
+  "profile": "desktop",
+  "harness_version": "0.2.2-rc.1",
+  "source": {"platform":"host","provider":"Tool","method":"listTools","input":{}},
+  "expected": "Active agent directory includes the registered STDIO ping tool and its parameter schema",
+  "observed_entry": {
+    "name": "mcp__phase1__ping",
+    "description": "Return pong to verify the MCP connection.",
+    "parameters": {"type":"object","properties":{},"title":"pingArguments"}
+  },
+  "status": "PASSED",
+  "scope": "Host directory entry only. No tools/call or argument-rejection assertion."
+}

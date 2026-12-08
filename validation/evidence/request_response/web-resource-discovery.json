@@ -1,0 +1,12 @@
+{
+  "id": "A02c",
+  "time_minute": "2026-12-07T09:49+08:00",
+  "environment": "desktop Web Harness 0.2.2-rc.1, Python MCP SDK 2.3.0, installed phase1 STDIO probe",
+  "expected": "Both discovery calls return an empty collection for the tools-only probe.",
+  "observations": [
+    {"tool":"list_mcp_resources","arguments":{"server":"phase1"},"response":{"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"phase1-probe","version":""}},"ttlMs":0,"cacheScope":"private","resources":[]}},
+    {"tool":"list_mcp_resource_templates","arguments":{"server":"phase1"},"response":{"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"phase1-probe","version":""}},"ttlMs":0,"cacheScope":"private","resourceTemplates":[]}}
+  ],
+  "status": "PASSED",
+  "scope": "Host-facing discovery only. No resource URI returned or read."
+}

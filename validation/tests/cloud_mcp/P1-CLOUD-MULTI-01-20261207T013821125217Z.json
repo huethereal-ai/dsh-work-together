@@ -1,0 +1,100 @@
+{
+  "test": "P1-CLOUD-MULTI-01",
+  "startedUTC": "2026-12-07T01:38:21.125217+00:00",
+  "endedUTC": "2026-12-07T01:38:30.904768+00:00",
+  "python": "3.13.9",
+  "mcp": "2.3.0",
+  "dsh": "0.2.2-rc.1",
+  "endpoint": "127.0.0.1:<ephemeral>/mcp",
+  "clients": [
+    {
+      "client": "A",
+      "exit": 1,
+      "rows": [
+        {
+          "client": "A",
+          "pid": 15024,
+          "utc": "2026-12-07T01:38:30.694Z",
+          "discovered": true,
+          "peerReady": true,
+          "call": {
+            "type": "tool-call",
+            "id": "p1-multi-A",
+            "name": "mcp__cloudloop__ping",
+            "arguments": "{}"
+          },
+          "results": [
+            {
+              "callId": "p1-multi-A",
+              "result": {
+                "isError": false,
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "pong"
+                  }
+                ],
+                "value": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "pong"
+                    }
+                  ],
+                  "structuredContent": {
+                    "result": "pong"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "client": "B",
+      "exit": 1,
+      "rows": [
+        {
+          "client": "B",
+          "pid": 4692,
+          "utc": "2026-12-07T01:38:30.679Z",
+          "discovered": true,
+          "peerReady": true,
+          "call": {
+            "type": "tool-call",
+            "id": "p1-multi-B",
+            "name": "mcp__cloudloop__ping",
+            "arguments": "{}"
+          },
+          "results": [
+            {
+              "callId": "p1-multi-B",
+              "result": {
+                "isError": false,
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "pong"
+                  }
+                ],
+                "value": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "pong"
+                    }
+                  ],
+                  "structuredContent": {
+                    "result": "pong"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

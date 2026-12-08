@@ -1,0 +1,47 @@
+[
+  {
+    "role": "AGENT",
+    "uriTemplate": "mapc://local/device",
+    "resultSchema": {
+      "$ref": "domain.schema.json#/$defs/Device"
+    },
+    "mimeType": "application/json",
+    "scope": "device.read"
+  },
+  {
+    "role": "AGENT",
+    "uriTemplate": "mapc://local/projects/{project_id}/summary",
+    "resultSchema": {
+      "$ref": "domain.schema.json#/$defs/Project"
+    },
+    "mimeType": "application/json",
+    "scope": "project.read"
+  },
+  {
+    "role": "AGENT",
+    "uriTemplate": "mapc://local/tasks/{task_id}/brief",
+    "resultSchema": {
+      "$ref": "domain.schema.json#/$defs/Brief"
+    },
+    "mimeType": "application/json",
+    "scope": "task.read"
+  },
+  {
+    "role": "CLOUD",
+    "uriTemplate": "mapc://cloud/projects/{project_id}/knowledge/{version}",
+    "resultSchema": {
+      "$ref": "domain.schema.json#/$defs/Knowledge"
+    },
+    "mimeType": "application/json",
+    "scope": "knowledge.read"
+  },
+  {
+    "role": "CLOUD",
+    "uriTemplate": "mapc://cloud/tasks/{task_id}",
+    "resultSchema": {
+      "$ref": "domain.schema.json#/$defs/Task"
+    },
+    "mimeType": "application/json",
+    "scope": "task.read"
+  }
+]

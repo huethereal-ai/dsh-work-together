@@ -1,0 +1,178 @@
+{
+  "initial": "CREATED",
+  "terminal": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "transitions": [
+    {
+      "action": "createTask",
+      "source": null,
+      "target": "CREATED",
+      "guard": "request_unique"
+    },
+    {
+      "action": "analyze_development_request",
+      "source": "CREATED",
+      "target": "ANALYZING",
+      "guard": "revision_match"
+    },
+    {
+      "action": "analyze_development_request",
+      "source": "ANALYZING",
+      "target": "WAITING_FOR_USER",
+      "guard": "missing_requirement"
+    },
+    {
+      "action": "analyze_development_request",
+      "source": "ANALYZING",
+      "target": "WAITING_FOR_CONTEXT",
+      "guard": "missing_evidence"
+    },
+    {
+      "action": "provideContext",
+      "source": "WAITING_FOR_USER",
+      "target": "ANALYZING",
+      "guard": "answer_matches_request"
+    },
+    {
+      "action": "provideContext",
+      "source": "WAITING_FOR_CONTEXT",
+      "target": "ANALYZING",
+      "guard": "evidence_matches_baseline"
+    },
+    {
+      "action": "generate_development_brief",
+      "source": "ANALYZING",
+      "target": "READY",
+      "guard": "brief_valid"
+    },
+    {
+      "action": "generate_development_brief",
+      "source": "REVISION_REQUIRED",
+      "target": "READY",
+      "guard": "new_brief_version"
+    },
+    {
+      "action": "dispatch_task",
+      "source": "READY",
+      "target": "DISPATCHED",
+      "guard": "assigned_device_matches"
+    },
+    {
+      "action": "acceptBrief",
+      "source": "DISPATCHED",
+      "target": "EXECUTING",
+      "guard": "local_acceptance_and_baseline_match"
+    },
+    {
+      "action": "submitReport",
+      "source": "EXECUTING",
+      "target": "REPORT_SUBMITTED",
+      "guard": "current_fencing_token"
+    },
+    {
+      "action": "requestReview",
+      "source": "REPORT_SUBMITTED",
+      "target": "REVIEWING",
+      "guard": "report_committed"
+    },
+    {
+      "action": "review_execution_report",
+      "source": "REVIEWING",
+      "target": "REVIEWING",
+      "guard": "APPROVED"
+    },
+    {
+      "action": "review_execution_report",
+      "source": "REVIEWING",
+      "target": "REVIEWING",
+      "guard": "NEEDS_HUMAN_REVIEW"
+    },
+    {
+      "action": "review_execution_report",
+      "source": "REVIEWING",
+      "target": "REVISION_REQUIRED",
+      "guard": "NEEDS_REVISION"
+    },
+    {
+      "action": "review_execution_report",
+      "source": "REVIEWING",
+      "target": "REVISION_REQUIRED",
+      "guard": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "action": "review_execution_report",
+      "source": "REVIEWING",
+      "target": "FAILED",
+      "guard": "REJECTED"
+    },
+    {
+      "action": "updateKnowledge",
+      "source": "REVIEWING",
+      "target": "COMPLETED",
+      "guard": "approved_and_version_matches"
+    },
+    {
+      "action": "cancel",
+      "source": "CREATED",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "ANALYZING",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "WAITING_FOR_CONTEXT",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "WAITING_FOR_USER",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "READY",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "DISPATCHED",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "EXECUTING",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "REPORT_SUBMITTED",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "REVIEWING",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    },
+    {
+      "action": "cancel",
+      "source": "REVISION_REQUIRED",
+      "target": "CANCELLED",
+      "guard": "operator_confirmed"
+    }
+  ]
+}

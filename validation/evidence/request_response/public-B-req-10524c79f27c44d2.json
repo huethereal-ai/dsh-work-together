@@ -1,0 +1,17 @@
+{
+  "source": "Device B receipt supplied by operator",
+  "run_id": "MAPC-P1-20261207T021040Z-c99e51",
+  "device": "B / Windows",
+  "harness": "0.2.2-rc.3 / desktop",
+  "commit": "6b729fedde0c8fd03af7afdf5a711aa64fe87c3b",
+  "endpoint": "https://8.137.163.206/mcp",
+  "transport": "streamable-http",
+  "tool": "mcp__mapc__ping",
+  "started_utc": "2026-12-07T03:30:43.127Z",
+  "ended_utc": "2026-12-07T03:30:43.171Z",
+  "x_request_id": "req-10524c79f27c44d2",
+  "isError": false,
+  "structuredContent": {"ok":true,"pong":"pong","run_id":"MAPC-P1-20261207T021040Z-c99e51","identity_alias":"B","server_time_utc":"2026-12-07T03:30:43Z","request_id":"req-10524c79f27c44d2","note":null},
+  "project_authorization": "BLOCKED",
+  "server_log_correlation": "pending"
+}

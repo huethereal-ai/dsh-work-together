@@ -1,0 +1,608 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "registerDevice"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "device_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "name": {
+              "$ref": "domain.schema.json#/$defs/Text"
+            }
+          },
+          "required": [
+            "device_id",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "heartbeat"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "$ref": "domain.schema.json#/$defs/Presence"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "registerProject"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "name": {
+              "$ref": "domain.schema.json#/$defs/Text"
+            },
+            "component": {
+              "$ref": "domain.schema.json#/$defs/Text"
+            },
+            "workspace_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            }
+          },
+          "required": [
+            "project_id",
+            "name",
+            "component",
+            "workspace_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "syncKnowledge"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "knowledge": {
+              "$ref": "domain.schema.json#/$defs/Knowledge"
+            },
+            "expected_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "knowledge",
+            "expected_version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "createTask"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "$ref": "domain.schema.json#/$defs/Request"
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "acceptBrief"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "brief_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "baseline": {
+              "$ref": "domain.schema.json#/$defs/Baseline"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "mode": {
+              "$ref": "domain.schema.json#/$defs/Mode"
+            }
+          },
+          "required": [
+            "brief_version",
+            "baseline",
+            "expected_revision",
+            "mode"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "submitReport"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "$ref": "domain.schema.json#/$defs/Report"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "fencing_token": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "report",
+            "expected_revision",
+            "fencing_token"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "requestReview"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "report_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "report_id",
+            "expected_revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "updateKnowledge"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "report_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "review_id": {
+              "$ref": "domain.schema.json#/$defs/ID"
+            },
+            "expected_version": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "report_id",
+            "review_id",
+            "expected_version",
+            "expected_revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "provideContext"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "context": {
+              "$ref": "domain.schema.json#/$defs/Context"
+            },
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "context",
+            "expected_revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "$ref": "domain.schema.json#/$defs/UUID"
+        },
+        "message_type": {
+          "const": "renewLease"
+        },
+        "device_id": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "project_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "task_id": {
+          "$ref": "domain.schema.json#/$defs/NullableID"
+        },
+        "timestamp": {
+          "$ref": "domain.schema.json#/$defs/Time"
+        },
+        "idempotency_key": {
+          "$ref": "domain.schema.json#/$defs/ID"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "expected_revision": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            },
+            "fencing_token": {
+              "$ref": "domain.schema.json#/$defs/Version"
+            }
+          },
+          "required": [
+            "expected_revision",
+            "fencing_token"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message_id",
+        "message_type",
+        "device_id",
+        "project_id",
+        "task_id",
+        "timestamp",
+        "idempotency_key",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

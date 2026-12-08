@@ -1,0 +1,15 @@
+{
+  "project_id": "mapc-test-overseas-website",
+  "fixture_version": 1,
+  "scope": "selected root file fingerprints only",
+  "files": [
+    {
+      "file": "README.md",
+      "sha256": "f8d795ab3ba8ce40d1a94323dedc39c2f59bc78511807c8ef0c07e5e3b543274"
+    },
+    {
+      "file": "requirements.txt",
+      "sha256": "fabc4609a3bfefc6646bb9f61528d733fa696726dad5da20cfd7538ead13243f"
+    }
+  ]
+}

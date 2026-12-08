@@ -1,0 +1,1 @@
+2026-12-07 Windows 工作区 `python --version` 返回 Python 3.13.9。另用 validation/.run/venv/Scripts/python.exe 读取 platform.python_version() 返回 3.13.9。双角色与 MCP 使用的解释器应分别记录。

@@ -1,0 +1,13 @@
+- insert:
+    - id: local-fixture
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: localfixture
+        transport: stdio
+        command: !!js process.env.LOCAL_MCP_PYTHON
+        args: [!!js process.env.LOCAL_MCP_SCRIPT]
+        env:
+          LOCAL_MCP_JOURNAL: !!js process.env.LOCAL_MCP_JOURNAL
+        failOnStartupError: true
+    - id: local-mcp-check
+      name: ./check.mjs

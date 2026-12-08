@@ -1,0 +1,1 @@
+2026-12-07 09:36:34 +08:00，Windows 10 build 19045。在工作区运行 `dsh --version` 返回 `0.2.2-rc.1`。现有探针使用隔离 DSH_HOME 的 headless 入口。09:36 活动 Web profile 的 Config.listConfigs 按 @deepseek-ai/dsh-mcp-client 查询，entries=[]、total=0；这是接入前快照。

@@ -1,0 +1,11 @@
+{
+  "test_run_id": "REAL03-49a30d6aaccc",
+  "request_id": "c05c6da8-0603-4b1e-8143-e9684333b0a1",
+  "idempotency_key": "dae7dda4-6a64-4081-a2f8-cba2482613b3",
+  "created_at": "2026-12-07T04:06:34.643052+00:00",
+  "project_id": "mapc-test-overseas-website",
+  "base_knowledge_version": 1,
+  "requirement": "Verify the two registered root file fingerprints against the current device A workspace and produce a dated verification report. Publish the verified observation with its evidence after cloud review.",
+  "issued_by": "A",
+  "local_status": "pending_sync"
+}

@@ -1,0 +1,1 @@
+2026-12-07 工作区 venv 的 importlib.metadata 实查 mcp 2.3.0、mcp-types 2.3.0、uvicorn 0.55.0。平台信息由 platform.platform() 返回 Windows-10-10.0.19045-SP0。完整冻结列表见 [requirements](../requirements.txt)。双角色探针依赖系统 openssl 3.0.18.0。

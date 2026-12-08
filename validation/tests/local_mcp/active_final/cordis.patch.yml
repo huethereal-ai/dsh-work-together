@@ -1,0 +1,19 @@
+- insert:
+    - id: phase1-active-fault
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: activefault
+        transport: stdio
+        command: 'D:/Work-Together/multi-agent-project-coordinator/validation/.run/venv/Scripts/python.exe'
+        args:
+          - '-B'
+          - 'D:/Work-Together/multi-agent-project-coordinator/validation/tests/local_mcp/fixture.py'
+        env:
+          LOCAL_MCP_JOURNAL: 'D:/Work-Together/multi-agent-project-coordinator/validation/tests/local_mcp/active_final/active-fixture.jsonl'
+        failOnStartupError: true
+        toolCallTimeoutMs: 15000
+        reconnect:
+          enabled: true
+          initialDelayMs: 200
+          maxDelayMs: 1000
+          maxAttempts: 20

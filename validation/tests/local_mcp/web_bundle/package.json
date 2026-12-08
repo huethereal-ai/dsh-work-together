@@ -1,0 +1,8 @@
+{
+  "name": "@local/phase1-stdio-probe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Connect the Phase 1 read-only stdio probe to the active Harness.",
+  "files": ["cordis.patch.yml"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

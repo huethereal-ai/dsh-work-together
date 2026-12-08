@@ -1,0 +1,11 @@
+- insert:
+    - id: phase1-stdio-probe
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: phase1
+        transport: stdio
+        command: 'D:/Work-Together/multi-agent-project-coordinator/validation/.run/venv/Scripts/python.exe'
+        args:
+          - '-B'
+          - 'D:/Work-Together/multi-agent-project-coordinator/validation/probe.py'
+        failOnStartupError: true
